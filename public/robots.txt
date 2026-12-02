@@ -1,3 +1,8 @@
+# robots.txt for suryateja0.netlify.app
 # https://www.robotstxt.org/robotstxt.html
+
 User-agent: *
-Disallow:
+Allow: /
+
+# Sitemap location
+Sitemap: https://suryateja0.netlify.app/sitemap.xml

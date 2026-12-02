@@ -74,6 +74,7 @@ const SkillPanel = ({ group }) => (
 function Skills() {
   return (
     <div className="skills-main-bento">
+      <h1 className="sr-only">Technical Skills – Surya Teja</h1>
       <div className="skills-scroll-container">
         {skillGroups.map(group => (
           <SkillPanel key={group.title} group={group} />

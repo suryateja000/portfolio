@@ -60,7 +60,7 @@
         "Authentication and user profiles"
       ],
       "liveUrl": "https://habit-tracker0.netlify.app/",
-      "githubUrl": "https://github.com/suryateja000/DesignCritic"
+      "githubUrl": "#"
     },
     {
       "name": "Student Progress System",

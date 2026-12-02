@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { FiGithub, FiEye } from 'react-icons/fi';
 import { FaReact, FaNodeJs, FaPython, FaMicrosoft, FaAws } from 'react-icons/fa';
-import { SiAdobeacrobatreader, SiOpenai, SiGraphql, SiPython, SiMongodb, SiExpress, SiTailwindcss, SiJsonwebtokens, SiTensorflow, SiKeras, SiJupyter, SiStreamlit, SiSocketdotio, SiLangchain, SiFastapi, SiGoogle } from 'react-icons/si';
+import { SiAdobeacrobatreader, SiOpenai, SiMongodb, SiExpress, SiTailwindcss, SiJsonwebtokens, SiTensorflow, SiKeras, SiJupyter, SiStreamlit, SiSocketdotio, SiLangchain, SiFastapi, SiGoogle } from 'react-icons/si';
+import { LangGraph } from '@lobehub/icons';
 
 import agent_did_visual from '../images/Agent_DiD.png';
 import stu_visual from '../images/stu.png';
@@ -27,7 +28,7 @@ const portfolioData = {
       tech_stack: [
         { name: 'Python', icon: <FaPython /> },
         { name: 'FastAPI', icon: <SiFastapi /> },
-        { name: 'LangGraph', icon: <SiGraphql /> },
+        { name: 'LangGraph', icon: <LangGraph /> },
         { name: 'AWS', icon: <FaAws /> }
       ],
     },
@@ -53,8 +54,8 @@ const portfolioData = {
       githubUrl: 'https://github.com/suryateja000/DesignCritic',
       tags: ['AI/ML'],
       tech_stack: [
-        { name: 'Python', icon: <SiPython /> },
-        { name: 'LangGraph', icon: <SiGraphql /> },
+        { name: 'Python', icon: <FaPython /> },
+        { name: 'LangGraph', icon: <LangGraph /> },
         { name: 'RAG', icon: <SiOpenai /> },
         { name: 'Document Processing', icon: <SiAdobeacrobatreader /> },
       ],
@@ -140,7 +141,7 @@ const filterCategories = [
 const MobileProjectCard = ({ project }) => (
   <div className="mobile-project-card">
     <div className="mobile-card-image">
-      <img src={project.visual} alt={project.title} />
+      <img src={project.visual} alt={`Screenshot of ${project.title} – ${project.description.slice(0, 80)}`} />
     </div>
     <div className="mobile-card-content">
       <h3 className="mobile-card-title">{project.title}</h3>
@@ -152,8 +153,16 @@ const MobileProjectCard = ({ project }) => (
           ))}
         </div>
         <div className="mobile-card-actions">
-          {project.liveUrl && project.liveUrl !== '#' && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="action-btn primary"><FiEye /></a>}
-          {project.githubUrl && project.githubUrl !== '#' && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="action-btn secondary"><FiGithub /></a>}
+          {project.liveUrl && project.liveUrl !== '#' && (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="action-btn primary" aria-label={`View ${project.title} live demo`}>
+              <FiEye />
+            </a>
+          )}
+          {project.githubUrl && project.githubUrl !== '#' && (
+            <a href={project.githubUrl} target="_blank" rel="noopener noreferrer" className="action-btn secondary" aria-label={`View ${project.title} source code on GitHub`}>
+              <FiGithub />
+            </a>
+          )}
         </div>
       </div>
     </div>
@@ -178,6 +187,7 @@ function Projects() {
 
   return (
     <div className="page-container">
+      <h1 className="sr-only">Projects – Surya Teja</h1>
       {filteredProjects.length > 0 ? (
         <div className="projects-layout-wrapper">
           <div className="projects-interactive-layout">
@@ -197,7 +207,21 @@ function Projects() {
               <div className="projects-list-column">
                 <div className="projects-list-container">
                   {filteredProjects.map((project, index) => (
-                    <div key={index} className={`project-list-item ${index === activeProjectIndex ? 'active' : ''}`} onMouseEnter={() => setActiveProjectIndex(index)}>
+                    <div
+                      key={project.title}
+                      className={`project-list-item ${index === activeProjectIndex ? 'active' : ''}`}
+                      role="button"
+                      tabIndex={0}
+                      aria-pressed={index === activeProjectIndex}
+                      onMouseEnter={() => setActiveProjectIndex(index)}
+                      onClick={() => setActiveProjectIndex(index)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setActiveProjectIndex(index);
+                        }
+                      }}
+                    >
                       <h3 className="project-list-title">{project.title}</h3>
                     </div>
                   ))}
@@ -208,7 +232,7 @@ function Projects() {
                 {activeProject && (
                   <div className="viewport-content" key={activeProject.title}>
                     <div className="viewport-image-wrapper">
-                      <img src={activeProject.visual} alt={activeProject.title} className="viewport-image" />
+                      <img src={activeProject.visual} alt={`Screenshot of ${activeProject.title} – ${activeProject.description.slice(0, 80)}`} className="viewport-image" />
                     </div>
                     <div className="viewport-details">
                       <p className="viewport-description">{activeProject.description}</p>

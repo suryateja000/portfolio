@@ -25,9 +25,17 @@ function Contact() {
     setIsSubmitting(true);
 
     try {
-      const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID || 'service_2m3g3vy'; 
-      const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID || 'template_sv3qz9v'; 
-      const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY || 'EefO7LzPnAgMyBnX2'; 
+      const serviceId = process.env.REACT_APP_EMAILJS_SERVICE_ID;
+      const templateId = process.env.REACT_APP_EMAILJS_TEMPLATE_ID;
+      const publicKey = process.env.REACT_APP_EMAILJS_PUBLIC_KEY;
+
+      if (!serviceId || !templateId || !publicKey) {
+        setFormMessage({
+          type: 'error',
+          text: 'Contact form is not configured yet. Please reach out directly via email at suryatejamedisetty000@gmail.com.'
+        });
+        return;
+      }
 
       const templateParams = {
         from_name: formData.name,
@@ -50,6 +58,7 @@ function Contact() {
 
   return (
     <div className="page-container">
+      <h1 className="sr-only">Contact Surya Teja</h1>
       <div className="contact-layout-container">
         <div className="contact-info-panel">
           <div className="info-header">
@@ -70,7 +79,7 @@ function Contact() {
               <FiLinkedin />
               <span>LinkedIn</span>
             </a>
-            <a href="tel:+919440410212" target='_blank' rel="noopener noreferrer">
+            <a href="tel:+919440410212">
               <FiMessageSquare />
               <span>+91 9440410212</span>
             </a>
@@ -80,7 +89,7 @@ function Contact() {
         {/* Right Form Panel */}
         <div className="contact-form-panel">
           {formMessage && (
-            <div className={`form-message ${formMessage.type}`}>
+            <div className={`form-message ${formMessage.type}`} role="status" aria-live="polite">
               {formMessage.text}
             </div>
           )}
@@ -124,8 +133,8 @@ function Contact() {
                 disabled={isSubmitting}
               ></textarea>
             </div>
-            <button 
-              type="submit" 
+            <button
+              type="submit"
               className="action-btn primary submit-btn"
               disabled={isSubmitting}
             >

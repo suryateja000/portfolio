@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useEffect, useCallback } from 'react';
 import { FiHome, FiLayers, FiBriefcase, FiMail } from 'react-icons/fi';
 import ThemeToggle from './ThemeToggle';
 
@@ -11,35 +11,62 @@ const navIcons = {
 
 function Layout({ pages, currentPageIndex, setCurrentPageIndex, isDarkMode, toggleTheme }) {
   const isThrottled = useRef(false);
+  const throttleTimerRef = useRef(null);
+  const fullpageRef = useRef(null);
+  const currentPageIndexRef = useRef(currentPageIndex);
 
-  const goToPage = (nextIndex) => {
-    if (nextIndex === currentPageIndex) return;
+  useEffect(() => {
+    currentPageIndexRef.current = currentPageIndex;
+  }, [currentPageIndex]);
+
+  useEffect(() => {
+    return () => {
+      if (throttleTimerRef.current) {
+        clearTimeout(throttleTimerRef.current);
+      }
+    };
+  }, []);
+
+  const goToPage = useCallback((nextIndex) => {
+    if (nextIndex === currentPageIndexRef.current) return;
     if (nextIndex < 0 || nextIndex >= pages.length) return;
     setCurrentPageIndex(nextIndex);
-  };
+  }, [pages.length, setCurrentPageIndex]);
 
-  const scheduleThrottle = () => {
+  const scheduleThrottle = useCallback(() => {
     isThrottled.current = true;
-    setTimeout(() => {
+    if (throttleTimerRef.current) {
+      clearTimeout(throttleTimerRef.current);
+    }
+    throttleTimerRef.current = setTimeout(() => {
       isThrottled.current = false;
     }, 800);
-  };
+  }, []);
 
-  const handleDirection = (direction) => {
+  const handleDirection = useCallback((direction) => {
     if (isThrottled.current) return;
     if (direction === 'down') {
-      goToPage(currentPageIndex + 1);
+      goToPage(currentPageIndexRef.current + 1);
     } else if (direction === 'up') {
-      goToPage(currentPageIndex - 1);
+      goToPage(currentPageIndexRef.current - 1);
     }
     scheduleThrottle();
-  };
+  }, [goToPage, scheduleThrottle]);
 
-  const handleWheel = (e) => {
-    e.preventDefault();
-    if (Math.abs(e.deltaY) < 20) return;
-    handleDirection(e.deltaY > 0 ? 'down' : 'up');
-  };
+  useEffect(() => {
+    const el = fullpageRef.current;
+    if (!el) return;
+
+    const onWheel = (e) => {
+      if (e.target.closest('.chat-window')) return;
+      e.preventDefault();
+      if (Math.abs(e.deltaY) < 20) return;
+      handleDirection(e.deltaY > 0 ? 'down' : 'up');
+    };
+
+    el.addEventListener('wheel', onWheel, { passive: false });
+    return () => el.removeEventListener('wheel', onWheel);
+  }, [handleDirection]);
 
   const touchStartY = useRef(null);
   const touchStartX = useRef(null);
@@ -80,15 +107,37 @@ function Layout({ pages, currentPageIndex, setCurrentPageIndex, isDarkMode, togg
 
   return (
     <>
+      {/* Accessible breadcrumb navigation (screen readers + structured data) */}
+      <nav className="sr-only" aria-label="Breadcrumb">
+        <ol itemScope itemType="https://schema.org/BreadcrumbList">
+          <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+            <a itemProp="item" href="https://suryateja0.netlify.app/">
+              <span itemProp="name">Home</span>
+            </a>
+            <meta itemProp="position" content="1" />
+          </li>
+          {pages[currentPageIndex] && pages[currentPageIndex].name !== 'Home' && (
+            <li itemProp="itemListElement" itemScope itemType="https://schema.org/ListItem">
+              <a itemProp="item" href={`https://suryateja0.netlify.app/#${pages[currentPageIndex].name.toLowerCase()}`}>
+                <span itemProp="name">{pages[currentPageIndex].name}</span>
+              </a>
+              <meta itemProp="position" content="2" />
+            </li>
+          )}
+        </ol>
+      </nav>
+
       <header className="site-header">
         <nav className="navbar" aria-label="Main Navigation">
           <ul className="nav-links">
             {pages.map((page, index) => (
               <li key={page.name}>
                 <a
-                  href="/"
+                  href={index === 0 ? '/' : `/#${page.name.toLowerCase()}`}
                   className={index === currentPageIndex ? 'active' : ''}
                   title={page.name}
+                  aria-label={page.name}
+                  aria-current={index === currentPageIndex ? 'page' : undefined}
                   onClick={(e) => {
                     e.preventDefault();
                     goToPage(index);
@@ -108,8 +157,8 @@ function Layout({ pages, currentPageIndex, setCurrentPageIndex, isDarkMode, togg
 
       <div className="portfolio-container">
         <div
+          ref={fullpageRef}
           className="fullpage-container"
-          onWheel={handleWheel}
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -120,7 +169,12 @@ function Layout({ pages, currentPageIndex, setCurrentPageIndex, isDarkMode, togg
             }}
           >
             {pages.map((page, index) => (
-              <section key={page.name} className="page-section">
+              <section
+                key={page.name}
+                className="page-section"
+                id={page.name.toLowerCase()}
+                aria-label={page.name}
+              >
                 <div className="page-content">
                   <div className="page-container">
                     {page.component}
@@ -131,6 +185,19 @@ function Layout({ pages, currentPageIndex, setCurrentPageIndex, isDarkMode, togg
           </div>
         </div>
       </div>
+
+      {/* Hidden footer for SEO internal linking (not visually rendered) */}
+      <footer className="sr-only" aria-label="Site Navigation">
+        <nav aria-label="Footer Navigation">
+          <a href="/">Home</a>
+          <a href="/#skills">Skills</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#contact">Contact</a>
+          <a href="https://github.com/suryateja000" rel="noopener noreferrer">GitHub</a>
+          <a href="https://www.linkedin.com/in/surya-teja-medisetty-5b62822a3/" rel="noopener noreferrer">LinkedIn</a>
+        </nav>
+        <p>© {new Date().getFullYear()} Medisetty Surya Teja. All rights reserved.</p>
+      </footer>
     </>
   );
 }

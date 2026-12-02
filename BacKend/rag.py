@@ -139,7 +139,7 @@ def parse_pdf(filepath: str) -> List[Dict[str, Any]]:
             reader = PyPDF2.PdfReader(f)
             text = ""
             for page in reader.pages:
-                text += page.extract_text() + "\n"
+                text += (page.extract_text() or "") + "\n"
         
         filename = os.path.splitext(os.path.basename(filepath))[0]
         return [_mk_entry(topic=filename, section="Resume", system="Portfolio", tags=["resume", "pdf", filename], content=text, source_url=filepath)]
@@ -160,11 +160,17 @@ def load_all(docs_dir: str) -> None:
             ALL_ENTRIES.extend(parse_file(p))
     ALL_ENTRIES = [e for e in ALL_ENTRIES if (e.get("content") or "").strip()]
 
-def retrieve(query: str, k: int = 8) -> List[Dict[str, Any]]:
+def _token_in_text(token: str, text: str) -> bool:
+    if len(token) == 1:
+        return bool(re.search(rf"(?<![a-z0-9]){re.escape(token)}(?![a-z0-9#+])", text))
+    return token in text
+
+
+def retrieve(query: str, k: int = 8, require_match: bool = False) -> List[Dict[str, Any]]:
     if not ALL_ENTRIES:
         return []
     q = (query or "").lower()
-    words = [w for w in re.findall(r"[a-z0-9#+\\-]+", q) if len(w) > 1]
+    words = [w for w in re.findall(r"[a-z0-9#+\-]+", q) if len(w) > 1 or w == "c"]
     scored = []
     for e in ALL_ENTRIES:
         blob = " ".join([
@@ -172,20 +178,23 @@ def retrieve(query: str, k: int = 8) -> List[Dict[str, Any]]:
             " ".join(e.get("tags", [])), e.get("content", "")
         ]).lower()
         score = 0
-        if e.get("system", "").lower() in q:
+        sys_val = (e.get("system") or "").lower()
+        topic_val = (e.get("topic") or "").lower()
+        if sys_val and sys_val in q:
             score += 5
-        if e.get("topic", "").lower() in q:
+        if topic_val and topic_val in q:
             score += 3
         for t in e.get("tags", []):
-            if t in q:
+            tag_val = (t or "").lower()
+            if tag_val and _token_in_text(tag_val, q):
                 score += 3
         for w in words:
-            if w in blob:
+            if _token_in_text(w, blob):
                 score += 1
         scored.append((score, e))
     scored.sort(key=lambda x: x[0], reverse=True)
     hits = [e for s, e in scored[:k] if s > 0]
-    if not hits:
+    if not hits and not require_match:
         hits = [e for _, e in scored[:k]]
     return hits
 

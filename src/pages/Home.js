@@ -1,16 +1,22 @@
 import React from 'react';
 import resume from '../Resume.pdf';
 
-function Home() {
+function Home({ onOpenChat }) {
   const handleResume = () => {
     const resumeUrl = resume;
     window.open(resumeUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleOpenChat = () => {
-    const chatBtn = document.querySelector('.chat-toggle-button');
-    if (chatBtn) {
-      chatBtn.click();
+    if (onOpenChat) {
+      onOpenChat();
+    }
+  };
+
+  const handleKeyActivate = (action) => (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      action();
     }
   };
 
@@ -18,17 +24,31 @@ function Home() {
     <div className="page-container">
       <div className="bento-box hero-box">
         <div className="hero-main-text">
-          <h1>Hello there, I'm Surya.</h1>
-          <h1>I write code that thinks, nice meeting you!</h1>
+          <h1>Hello there, I'm Surya.<br />I write code that thinks, nice meeting you!</h1>
         </div>
 
         <p className="subtitle">{"< AI-FullStack-Engineer />"}</p>
-        
-        <div className="resume-download-cta" onClick={handleResume}>
+
+        <div
+          className="resume-download-cta"
+          role="button"
+          tabIndex={0}
+          aria-label="View Resume"
+          onClick={handleResume}
+          onKeyDown={handleKeyActivate(handleResume)}
+        >
           <span>View Resume</span>
         </div>
 
-        <div className="ai-assistant-guide" onClick={handleOpenChat} title="Chat with AI Assistant">
+        <div
+          className="ai-assistant-guide"
+          role="button"
+          tabIndex={0}
+          aria-label="Open AI Assistant"
+          onClick={handleOpenChat}
+          onKeyDown={handleKeyActivate(handleOpenChat)}
+          title="Chat with AI Assistant"
+        >
           <div className="guide-badge">
             <span className="guide-text">Ask about me</span>
           </div>

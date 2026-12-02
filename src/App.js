@@ -5,12 +5,36 @@ import Home from './pages/Home';
 import Skills from './pages/Skills';
 import Projects from './pages/Projects';
 import Contact from './pages/Contact';
+import usePageSEO from './utils/usePageSEO';
 import { RiRobot2Line } from 'react-icons/ri';
 
+const PAGE_NAMES = ['Home', 'Skills', 'Projects', 'Contact'];
+
+/**
+ * Resolve initial page index from URL hash (e.g., /#skills → 1)
+ * Enables deep-linking and clean SEO-friendly URL slugs for SPA sections.
+ */
+function getInitialPageIndex() {
+  const hash = window.location.hash.replace('#', '').toLowerCase();
+  const index = PAGE_NAMES.findIndex(name => name.toLowerCase() === hash);
+  return index >= 0 ? index : 0;
+}
+
 function App() {
-  const [currentPageIndex, setCurrentPageIndex] = useState(0);
+  const [currentPageIndex, setCurrentPageIndex] = useState(getInitialPageIndex);
   const [isChatOpen, setIsChatOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(true);
+
+  // Dynamic SEO: update title, meta, canonical, OG per page section
+  usePageSEO(PAGE_NAMES[currentPageIndex]);
+
+  useEffect(() => {
+    const handleHashChange = () => {
+      setCurrentPageIndex(getInitialPageIndex());
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
+  }, []);
 
   useEffect(() => {
     document.body.classList.toggle('dark-mode', isDarkMode);
@@ -22,7 +46,7 @@ function App() {
 
   const pages = useMemo(
     () => [
-      { component: <Home />, name: 'Home' },
+      { component: <Home onOpenChat={() => setIsChatOpen(true)} />, name: 'Home' },
       { component: <Skills />, name: 'Skills' },
       { component: <Projects />, name: 'Projects' },
       { component: <Contact />, name: 'Contact' },

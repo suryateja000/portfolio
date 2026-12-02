@@ -1,8 +1,10 @@
 {
   "short_name": "Surya Portfolio",
-  "name": "Surya Teja - AI & Full Stack Engineer",
+  "name": "Surya Teja – AI & Full Stack Engineer Portfolio",
+  "icons": [],
   "start_url": ".",
   "display": "standalone",
-  "theme_color": "#000000",
-  "background_color": "#ffffff"
+  "theme_color": "#0a0a0a",
+  "background_color": "#0a0a0a",
+  "description": "Portfolio of Medisetty Surya Teja – AI & Full Stack Engineer specializing in React, Python, LangGraph, and full-stack development."
 }
