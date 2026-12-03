@@ -6,27 +6,27 @@ import { useEffect } from 'react';
  */
 const PAGE_SEO = {
   Home: {
-    title: 'Surya Teja – AI & Full Stack Engineer Portfolio',
+    title: 'Surya Teja – Full Stack & AI Software Engineer Portfolio',
     description:
-      'Surya Teja Medisetty – AI & Full Stack Engineer. Explore 10+ projects in React, Python, LangGraph, FastAPI, and machine learning. LeetCode Knight (1880). Open to opportunities.',
+      'Medisetty Surya Teja – Full Stack & AI Software Engineer. 3 internships, 20+ projects in React, React Native, Python, FastAPI, LangGraph, LiveKit Voice AI, and Django. LeetCode Knight (1880) & IJITEST published.',
     hash: '',
   },
   Skills: {
-    title: 'Technical Skills | Surya Teja – AI & Full Stack Engineer',
+    title: 'Technical Skills | Surya Teja – Full Stack & AI Software Engineer',
     description:
-      'Surya Teja\'s technical skills: React, React Native, Next.js, Python, FastAPI, Node.js, LangGraph, LangChain, TensorFlow, MongoDB, Docker, and more.',
+      'Surya Teja\'s technical skills: Python, JavaScript, TypeScript, React, React Native, Flutter, Next.js, FastAPI, Django, Node.js, LangGraph, Mem0, LiveKit Cloud, TensorFlow, MongoDB, PostgreSQL, and Docker.',
     hash: '#skills',
   },
   Projects: {
-    title: 'Projects | Surya Teja – AI & Full Stack Engineer',
+    title: 'Projects | Surya Teja – Full Stack & AI Software Engineer',
     description:
-      'Browse 10+ projects by Surya Teja including Agent D-I-D, Stream2Pod, DesignCritic AI, Habit Tracker, and more in AI/ML, full-stack web, and mobile.',
+      'Browse 20+ projects by Surya Teja including USaveBlood, GameVault, YouTubeBot, Agent D-I-D, DesignCritic AI, and Stream2Pod across Voice AI, multi-agent systems, full-stack web, and mobile.',
     hash: '#projects',
   },
   Contact: {
-    title: 'Contact | Surya Teja – AI & Full Stack Engineer',
+    title: 'Contact | Surya Teja – Full Stack & AI Software Engineer',
     description:
-      'Get in touch with Surya Teja Medisetty for collaboration, freelance work, or job opportunities. Reach out via email, LinkedIn, or the contact form.',
+      'Get in touch with Surya Teja Medisetty for remote software/AI engineering roles, internships, or collaboration via email, LinkedIn, or the contact form.',
     hash: '#contact',
   },
 };

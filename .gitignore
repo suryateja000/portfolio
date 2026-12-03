@@ -2,14 +2,17 @@
 
 # dependencies
 /node_modules
+/frontend/node_modules
 /.pnp
 .pnp.js
 
 # testing
 /coverage
+/frontend/coverage
 
 # production
 /build
+/frontend/build
 
 # Environment variables & secrets (prevent leaking API keys)
 .env
@@ -33,6 +36,6 @@ __pycache__/
 *.pyc
 venv/
 .venv/
-BacKend/.env
-BacKend/__pycache__/
+backend/.env
+backend/__pycache__/
 

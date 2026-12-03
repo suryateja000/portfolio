@@ -1,0 +1,393 @@
+{
+  "name": "Medisetty Surya Teja (Surya)",
+  "title": "Full Stack & AI Software Engineer",
+  "projects": [
+    {
+      "name": "USaveBlood",
+      "category": "Voice AI / Healthcare",
+      "date": "November 2026",
+      "description": "A voice-first urgent blood and platelet donor pre-screening desk built for fast, multilingual real-time donor eligibility screening and coordination.",
+      "technologies": [
+        "LiveKit Cloud",
+        "Python",
+        "FastAPI",
+        "React",
+        "Gemini 2.5 Flash",
+        "AssemblyAI Multilingual STT",
+        "Cartesia Sonic-3 TTS",
+        "Google Cloud Firestore"
+      ],
+      "key_features": [
+        "Real-time low-latency voice screening powered by LiveKit Cloud",
+        "Multilingual speech-to-text and natural voice synthesis",
+        "Structured donor pre-screening and Firestore state persistence"
+      ],
+      "liveUrl": "https://blood-pre-screening-desk.onrender.com/",
+      "githubUrl": "#"
+    },
+    {
+      "name": "GameVault",
+      "category": "Mobile App / Internship",
+      "date": "September 2026 - Present",
+      "description": "A cross-platform React Native and Expo mobile marketplace built during the Software Developer Internship at Let's Game Now and published live on the Google Play Store.",
+      "technologies": [
+        "React Native",
+        "Expo",
+        "JavaScript",
+        "TypeScript",
+        "Firebase Authentication",
+        "Cloud Firestore",
+        "Shopify Storefront API"
+      ],
+      "key_features": [
+        "Production mobile marketplace published on Google Play Store",
+        "Firebase user authentication and Cloud Firestore data sync",
+        "Product catalog and commerce integration via Shopify Storefront API"
+      ],
+      "liveUrl": "https://play.google.com/store/apps/details?id=com.lgn.gamevault",
+      "githubUrl": "#"
+    },
+    {
+      "name": "YouTubeBot",
+      "category": "Esports Automation / Internship",
+      "date": "September 2026 - Present",
+      "description": "A live stream engagement system built at Let's Game Now for tracking live YouTube chat interactions and generating accurate timestamp-based quiz leaderboards during esports broadcasts.",
+      "technologies": [
+        "Python",
+        "YouTube Live Chat Integration",
+        "Backend Automation"
+      ],
+      "key_features": [
+        "Real-time live stream chat ingestion and answer parsing",
+        "Timestamp-based scoring and automated quiz leaderboards",
+        "Built for high-volume live esports broadcasts"
+      ],
+      "liveUrl": "#",
+      "githubUrl": "#"
+    },
+    {
+      "name": "Agent D-I-D",
+      "category": "Multi-Agent AI / EdTech",
+      "date": "March 2026",
+      "description": "An event-driven AI learning platform featuring two specialized agents—one for initial concept learning and one for targeted revision—integrated with Mem0 for persistent cross-session memory and Rough.js for dynamic hand-drawn visual feedback.",
+      "technologies": [
+        "Python",
+        "FastAPI",
+        "React",
+        "LangGraph",
+        "Mem0",
+        "Rough.js"
+      ],
+      "key_features": [
+        "Two specialized AI agents for initial learning and targeted revision",
+        "Persistent cross-session learner memory powered by Mem0",
+        "Dynamic sketch-style visual feedback using Rough.js"
+      ],
+      "liveUrl": "#",
+      "githubUrl": "https://github.com/Karthik-25-code/AGENT-D-I-D"
+    },
+    {
+      "name": "DesignCritic AI (Design Review AI Chatbot)",
+      "category": "AI / UI-UX Auditing",
+      "date": "2026",
+      "description": "A LangGraph and RAG-powered UI/UX and WCAG auditing chatbot that evaluates designs and answers interface queries using official design guidelines from Google, Apple, and Microsoft.",
+      "technologies": [
+        "Python",
+        "Streamlit",
+        "LangGraph",
+        "RAG",
+        "LLMs",
+        "Document Processing"
+      ],
+      "key_features": [
+        "WCAG accessibility and UI/UX critique workflows",
+        "Retrieval-Augmented Generation over official Google, Apple, and Microsoft design guidelines",
+        "Conversational Q&A for automated design reviews"
+      ],
+      "liveUrl": "https://designcritic.streamlit.app/",
+      "githubUrl": "https://github.com/suryateja000/DesignCritic"
+    },
+    {
+      "name": "Stream2Pod",
+      "category": "AI / Media",
+      "date": "2026",
+      "description": "An interactive platform that converts YouTube videos into podcast-style audio experiences with real-time AI-powered Q&A capabilities.",
+      "technologies": [
+        "React",
+        "Python",
+        "FastAPI",
+        "Google Gemini AI",
+        "Microsoft Edge TTS"
+      ],
+      "key_features": [
+        "Automated YouTube video to podcast audio transformation",
+        "Real-time interactive AI Q&A over video content",
+        "Natural audio playback powered by Microsoft Edge TTS"
+      ],
+      "liveUrl": "#",
+      "githubUrl": "https://github.com/suryateja000/Stream2pod"
+    },
+    {
+      "name": "CinePlus & CineClash",
+      "category": "Full Stack Web / Gaming",
+      "date": "August 2026",
+      "description": "A single-page movie and anime discovery web application featuring CineClash, an integrated Elo-ranking game for head-to-head title matchups.",
+      "technologies": [
+        "React",
+        "JavaScript",
+        "Tailwind CSS",
+        "TVmaze REST API",
+        "Jikan REST API"
+      ],
+      "key_features": [
+        "Integrated Elo-ranking movie and show battle game (CineClash)",
+        "Live catalog discovery powered by TVmaze and Jikan APIs",
+        "Responsive single-page application architecture"
+      ],
+      "liveUrl": "#",
+      "githubUrl": "#"
+    },
+    {
+      "name": "VisionVault",
+      "category": "Full Stack Web / OCR",
+      "date": "January 2026",
+      "description": "A MERN-stack image search application enhanced with Optical Character Recognition (OCR) to extract text from uploaded images and make visual libraries searchable.",
+      "technologies": [
+        "MongoDB",
+        "Express.js",
+        "React",
+        "Node.js",
+        "OCR"
+      ],
+      "key_features": [
+        "Automated text extraction from images using OCR",
+        "Full-text search across uploaded visual assets",
+        "MERN-stack storage and retrieval pipeline"
+      ],
+      "liveUrl": "#",
+      "githubUrl": "#"
+    },
+    {
+      "name": "EcoTrack - Recycling App",
+      "category": "Mobile App / Sustainability",
+      "date": "2026",
+      "description": "A React Native mobile app linking users and collectors to recycling centers with real-time Socket.IO tracking and QR scans for transparent recycling pickups.",
+      "technologies": [
+        "React Native",
+        "Node.js",
+        "Express",
+        "Socket.IO",
+        "MongoDB"
+      ],
+      "key_features": [
+        "Live tracking of recycling pickups via Socket.IO",
+        "QR-based pickup verification",
+        "Real-time coordination between users, collectors, and centers"
+      ],
+      "liveUrl": "#",
+      "githubUrl": "https://github.com/suryateja000/Eco-track-frontend-"
+    },
+    {
+      "name": "Student Progress System (Codeforces Analytics Dashboard)",
+      "category": "Full Stack Web / Competitive Programming",
+      "date": "2026",
+      "description": "A MERN-stack analytics dashboard that tracks student Codeforces activity, automatically syncs daily progress at 2 AM, and sends automated email alerts to students inactive for 7+ days.",
+      "technologies": [
+        "React",
+        "MongoDB",
+        "Node.js",
+        "Express",
+        "Codeforces API"
+      ],
+      "key_features": [
+        "Automated daily Codeforces profile synchronization",
+        "Student progress and rating visualization dashboard",
+        "Automated email alerts for 7+ days of inactivity"
+      ],
+      "liveUrl": "https://profilesofcodeforces.netlify.app/",
+      "githubUrl": "https://github.com/suryateja000/Codeforces"
+    },
+    {
+      "name": "Habit Tracker Web App",
+      "category": "Full Stack Web",
+      "date": "2026",
+      "description": "A full-stack social habit tracking platform that helps users build consistent daily habits and stay accountable through a community of friends.",
+      "technologies": [
+        "React",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "JWT Auth"
+      ],
+      "key_features": [
+        "Social accountability and friend tracking features",
+        "Daily habit tracking dashboard",
+        "JWT authentication and user profiles"
+      ],
+      "liveUrl": "https://habit-tracker0.netlify.app/",
+      "githubUrl": "#"
+    },
+    {
+      "name": "AI Answer Key Generator",
+      "category": "AI / EdTech",
+      "date": "2025",
+      "description": "A Streamlit application using Gemini AI and RAG to generate accurate answer keys directly from uploaded PDF question banks.",
+      "technologies": [
+        "Python",
+        "Streamlit",
+        "LangChain",
+        "Gemini AI",
+        "RAG"
+      ],
+      "key_features": [
+        "PDF question bank ingestion and parsing",
+        "RAG-grounded answer key generation",
+        "Simple Streamlit interface built for educators"
+      ],
+      "liveUrl": "https://question-bank-to-answer-key.streamlit.app/",
+      "githubUrl": "https://github.com/suryateja000/Qb_to_Ak"
+    },
+    {
+      "name": "The Gravity Well",
+      "category": "Browser Game",
+      "date": "May 2026",
+      "description": "An interactive browser-based physics game built around gravitational mechanics and orbital trajectory control.",
+      "technologies": [
+        "JavaScript",
+        "HTML5 Canvas",
+        "CSS"
+      ],
+      "key_features": [
+        "Custom browser physics and gravity simulation",
+        "Interactive trajectory mechanics and smooth game loop"
+      ],
+      "liveUrl": "#",
+      "githubUrl": "#"
+    },
+    {
+      "name": "Pretty Parcel E-Commerce Prototype",
+      "category": "Frontend / E-Commerce UI",
+      "date": "May 2026",
+      "description": "A responsive e-commerce storefront prototype featuring smooth scroll animations and modern editorial UI styling.",
+      "technologies": [
+        "React",
+        "Tailwind CSS",
+        "GSAP"
+      ],
+      "key_features": [
+        "GSAP-powered micro-interactions and scroll animations",
+        "Responsive storefront and product showcase layout"
+      ],
+      "liveUrl": "https://the-pretty-parcel.netlify.app",
+      "githubUrl": "#"
+    },
+    {
+      "name": "E.D.I.T.H. Smart Glasses Landing Page",
+      "category": "Frontend / Interactive UI",
+      "date": "Late 2025",
+      "description": "An interactive sci-fi product landing page inspired by Tony Stark's E.D.I.T.H. smart glasses.",
+      "technologies": [
+        "React",
+        "Tailwind CSS",
+        "GSAP"
+      ],
+      "key_features": [
+        "Interactive product showcase and HUD-inspired UI elements",
+        "Smooth animations and responsive layout"
+      ],
+      "liveUrl": "https://e-d-i-t-h-ruddy.vercel.app",
+      "githubUrl": "#"
+    },
+    {
+      "name": "Candela Technologies Landing Page Redesign",
+      "category": "Frontend / UI Redesign",
+      "date": "December 2025",
+      "description": "A clean, modern corporate website redesign created for Candela Technologies.",
+      "technologies": [
+        "React",
+        "Tailwind CSS"
+      ],
+      "key_features": [
+        "High-contrast minimalist corporate UI",
+        "Responsive multi-section layout"
+      ],
+      "liveUrl": "https://candelatech.netlify.app",
+      "githubUrl": "#"
+    },
+    {
+      "name": "Sentiment Analyzer",
+      "category": "NLP / Full Stack",
+      "date": "2025",
+      "description": "A real-time sentiment analysis web tool that evaluates text for polarity and subjectivity scores with instant visual feedback.",
+      "technologies": [
+        "React",
+        "Python",
+        "FastAPI"
+      ],
+      "key_features": [
+        "Live sentiment scoring",
+        "Polarity and subjectivity metrics",
+        "Visual feedback interface"
+      ],
+      "liveUrl": "https://monumental-axolotl-41dbde.netlify.app/",
+      "githubUrl": "https://github.com/suryateja000/Sentiment-analysis"
+    },
+    {
+      "name": "Course Navigator",
+      "category": "Full Stack Web / EdTech",
+      "date": "2025",
+      "description": "A web platform guiding post-12th students to academic courses with personalized suggestions tailored to their skills and interests.",
+      "technologies": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB"
+      ],
+      "key_features": [
+        "Skill-based course recommendations",
+        "Interactive course explorer",
+        "Student-friendly navigation UI"
+      ],
+      "liveUrl": "https://suryateja000.github.io/Course-Navigator/",
+      "githubUrl": "https://github.com/suryateja000/Course-Navigator"
+    },
+    {
+      "name": "Service Marketplace",
+      "category": "Full Stack Web",
+      "date": "2025",
+      "description": "A location-based service directory where users can post or find local services with rapid contact options for urgent needs.",
+      "technologies": [
+        "React",
+        "Supabase",
+        "PostgreSQL"
+      ],
+      "key_features": [
+        "Location-based service listings",
+        "Real-time contact options",
+        "Built for rapid access during urgent situations"
+      ],
+      "liveUrl": "https://service-market.netlify.app",
+      "githubUrl": "#"
+    },
+    {
+      "name": "Handwritten Digit Recognition",
+      "category": "Machine Learning",
+      "date": "2025",
+      "description": "A real-time deep learning classifier that accurately recognizes handwritten digits, including messy inputs.",
+      "technologies": [
+        "TensorFlow",
+        "Keras",
+        "Python",
+        "Jupyter"
+      ],
+      "key_features": [
+        "CNN-based digit classification",
+        "Real-time prediction",
+        "Robust handling of noisy or messy handwriting"
+      ],
+      "liveUrl": "#",
+      "githubUrl": "https://github.com/suryateja000/Digit-analyse"
+    }
+  ]
+}

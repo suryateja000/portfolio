@@ -11,11 +11,20 @@ import { KNOWLEDGE_BASE } from './knowledgeBase.js';
  * ==============================================================================
  */
 
-const DEFAULT_API_URL = 'http://localhost:8000';
+const LOCAL_DEV_API_URL = 'http://localhost:8000';
 
 export const getApiBaseUrl = () => {
-  const configured = process.env.REACT_APP_API_URL || DEFAULT_API_URL;
-  return configured.replace(/\/+$/, '');
+  const configured = (process.env.REACT_APP_API_URL || '').trim();
+  if (configured) {
+    return configured.replace(/\/+$/, '');
+  }
+  if (
+    typeof window !== 'undefined' &&
+    (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')
+  ) {
+    return LOCAL_DEV_API_URL;
+  }
+  return '';
 };
 
 // Common English stopwords for high-precision local retrieval filtering
@@ -131,6 +140,7 @@ const tokenize = (text) => {
   if (!text) return [];
   return text
     .toLowerCase()
+    .replace(/(?<=[a-z])\.(?=[a-z])/g, '')
     .replace(/[^a-z0-9+#.-]/g, ' ')
     .split(/\s+/)
     .filter(token => (token.length > 1 || token === 'c') && !STOPWORDS.has(token));
@@ -181,6 +191,9 @@ export const retrieveRelevantChunks = (query, topK = 4) => {
       termFreq[t] = (termFreq[t] || 0) + 1;
     });
 
+    const titleTokens = new Set(tokenize(chunk.title));
+    const tagTokens = new Set(tokenize(chunk.tags.join(' ')));
+
     queryTokens.forEach(qToken => {
       const tf = termFreq[qToken] || 0;
       if (tf > 0) {
@@ -189,8 +202,8 @@ export const retrieveRelevantChunks = (query, topK = 4) => {
         const denominator = tf + k1 * (1 - b + b * (docLen / avgdl));
         score += idf * (numerator / denominator);
 
-        if (chunk.title.toLowerCase().includes(qToken)) score += 2.5;
-        if (chunk.tags.includes(qToken)) score += 2.0;
+        if (titleTokens.has(qToken)) score += 2.5;
+        if (chunk.tags.includes(qToken) || tagTokens.has(qToken)) score += 2.0;
       }
     });
 
@@ -231,10 +244,13 @@ const buildLocalFallbackResponse = (query) => {
  * Checks whether the FastAPI backend is reachable and healthy.
  */
 export const checkBackendHealth = async () => {
+  const baseUrl = getApiBaseUrl();
+  if (!baseUrl) return false;
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 3000);
   try {
-    const res = await fetch(`${getApiBaseUrl()}/api/health`, {
+    const res = await fetch(`${baseUrl}/api/health`, {
       method: 'GET',
       signal: controller.signal
     });
@@ -258,11 +274,16 @@ export const queryRAGEngine = async (userQuery, sessionId = 'default-session') =
     return buildLocalFallbackResponse('');
   }
 
+  const baseUrl = getApiBaseUrl();
+  if (!baseUrl) {
+    return buildLocalFallbackResponse(query);
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
 
   try {
-    const response = await fetch(`${getApiBaseUrl()}/api/chat`, {
+    const response = await fetch(`${baseUrl}/api/chat`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query, session_id: sessionId }),

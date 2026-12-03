@@ -1,0 +1,50 @@
+# Surya Teja – Full Stack & AI Software Engineer Portfolio
+
+> Personal portfolio website of Medisetty Surya Teja ("Surya"), a Full Stack & AI Software Engineer from Anakapalli, Visakhapatnam, Andhra Pradesh, India.
+
+## About
+
+Medisetty Surya Teja is a final-year B.Tech Computer Science student at Vignan's Institute of Information Technology (VIIT) (2023–May 2027, 8.7 CGPA). He specializes in full-stack web & mobile engineering, multi-agent AI orchestration, real-time voice AI, and competitive programming. Open to remote Software Engineering / AI Engineering roles and paid internships.
+
+## Experience (3 Internships)
+
+- **Software Developer Intern** at Let's Game Now (Sep 2026–Present): Built GameVault (React Native, Expo, Firebase Auth, Cloud Firestore, Shopify Storefront API; live on Google Play Store) and YouTubeBot (live stream chat tracking & timestamp-based esports quiz leaderboards).
+- **SDE Intern** at Ayursh (Mar 2026–May 2026): Maintained Django & MongoDB therapy booking workflows, fixed production HTTP 500 crashes, and migrated a doctor-facing mobile app from Kotlin to Flutter.
+- **Backend Developer Intern** at ZORO Innovations (Jul 2025–Aug 2025): Backend RESTful API development and database integration.
+
+## Technical Skills
+
+- **Languages:** Python, Java, JavaScript, TypeScript, SQL, Kotlin, C
+- **Frontend & Mobile:** React.js, Next.js, React Native, Expo, Flutter, Tailwind CSS, GSAP, Rough.js, Streamlit
+- **Backend:** Node.js, Express.js, FastAPI, Django, Socket.IO, RESTful APIs, Shopify Storefront API
+- **AI & Voice:** LangGraph, LangChain, RAG Systems, Mem0, Multi-Agent Systems, Google Gemini AI, LiveKit Cloud, AssemblyAI STT, Cartesia Sonic-3 TTS, Microsoft Edge TTS, TensorFlow, Keras
+- **Databases & Cloud:** MongoDB, PostgreSQL, Supabase, Firebase Authentication, Cloud Firestore, AlloyDB, Docker, GitHub Actions, Vercel, Netlify, Render
+
+## Research, Competitive Programming & Leadership
+
+- **Research Publication (IJITEST, March 2026):** Deep Reinforcement Learning for Dynamic Resource Management in Ephemeral Networks
+- **LeetCode Knight** (1880 Peak Rating) & **CodeChef 3-Star** (1700 Peak Rating) across 137+ contests (including a 4/4 full solve)
+- **ICPC Asia West Amritapuri Regional 2026** Registered Participant (Team RJS)
+- **HackWithInfy 2026** Round 2 Qualifier; **AI for Bharat Hackathon (Hack2skill)** Shortlisted
+- **CP Lead** at AlgoZenith Coding Club (VIIT); Former **Tech Lead** at Unstop College Club (VIIT)
+- **Summer of AI 2025 (Viswam.AI)** participant; **Mem0 Startup Program (March 2026)** member
+
+## Featured Projects (20 Total)
+
+- **USaveBlood:** Voice-first urgent blood & platelet donor pre-screening desk (LiveKit Cloud, Gemini 2.5 Flash, AssemblyAI, Cartesia Sonic-3 TTS, FastAPI, React, Cloud Firestore)
+- **GameVault:** Cross-platform mobile gaming marketplace published on Google Play Store (React Native, Expo, Firebase, Shopify Storefront API)
+- **YouTubeBot:** Live stream chat tracking & timestamp-based esports quiz leaderboard engine
+- **Agent D-I-D:** Multi-agent AI learning platform with persistent Mem0 memory & Rough.js visual feedback (LangGraph, FastAPI, React)
+- **DesignCritic AI:** LangGraph & RAG-powered WCAG and UI/UX auditing chatbot over Google, Apple, and Microsoft guidelines
+- **Stream2Pod:** Converts YouTube videos into interactive podcasts with real-time Gemini AI Q&A and Edge TTS
+- **CinePlus & CineClash**, **VisionVault**, **EcoTrack**, **Student Progress System**, **Habit Tracker**, **AI Answer Key Generator**, **The Gravity Well**, **Pretty Parcel**, **E.D.I.T.H. Landing Page**, **Candela Technologies Redesign**, **Sentiment Analyzer**, **Course Navigator**, **Service Marketplace**, **Handwritten Digit Recognition**
+
+## Contact
+
+- Email: suryatejamedisetty000@gmail.com
+- Phone: +91 9440410212
+- LinkedIn: https://www.linkedin.com/in/surya-teja-medisetty-5b62822a3/
+- GitHub: https://github.com/suryateja000
+- LeetCode: https://leetcode.com/u/suryateja0/
+- CodeChef: https://www.codechef.com/users/suryateja0
+- Portfolio: https://suryateja0.netlify.app/

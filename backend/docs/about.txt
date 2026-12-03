@@ -1,0 +1,132 @@
+{
+  "name": "Medisetty Surya Teja",
+  "preferred_name": "Surya",
+  "title": "Full Stack & AI Software Engineer",
+  "location": "Anakapalli, Visakhapatnam, Andhra Pradesh, India",
+  "languages_spoken": ["English", "Telugu"],
+  "bio": "Medisetty Surya Teja (Surya) is a final-year B.Tech Computer Science student at Vignan's Institute of Information Technology (VIIT) with an 8.7 CGPA, specializing in full-stack web and mobile engineering, multi-agent AI systems, and competitive programming. He has interned at Let's Game Now, Ayursh, and ZORO Innovations, and serves as Competitive Programming Lead for the AlgoZenith college club.",
+  "availability": "Open to remote Software Engineering / AI Engineering roles and paid internships",
+  "education": {
+    "degree": "Bachelor of Technology (B.Tech) in Computer Science",
+    "institution": "Vignan's Institute of Information Technology (VIIT)",
+    "location": "Visakhapatnam, Andhra Pradesh, India",
+    "timeline": "2023 - Expected May 2027",
+    "cgpa": "8.7"
+  },
+  "experience": [
+    {
+      "role": "Software Developer Intern",
+      "company": "Let's Game Now",
+      "duration": "Sep 2026 - Present",
+      "highlights": [
+        "Developing GameVault (live on Google Play Store), a cross-platform mobile marketplace built with React Native, Expo, Firebase Authentication, Cloud Firestore, and the Shopify Storefront API.",
+        "Built YouTubeBot, a live stream engagement tool for real-time chat tracking and timestamp-based esports quiz leaderboards."
+      ]
+    },
+    {
+      "role": "SDE Intern",
+      "company": "Ayursh",
+      "duration": "Mar 2026 - May 2026",
+      "highlights": [
+        "Maintained and improved Django and MongoDB therapy booking workflows.",
+        "Resolved production HTTP 500 crashes using strict data validation and safe .get() fallbacks.",
+        "Worked on converting a doctor-facing mobile application from Kotlin to Flutter."
+      ]
+    },
+    {
+      "role": "Backend Developer Intern",
+      "company": "ZORO Innovations",
+      "duration": "Jul 2025 - Aug 2025",
+      "highlights": [
+        "Worked on backend API development and database integration."
+      ]
+    }
+  ],
+  "featured_projects": [
+    {
+      "name": "USaveBlood",
+      "tech_stack": ["LiveKit Cloud", "Python", "FastAPI", "React", "Gemini 2.5 Flash", "AssemblyAI", "Cartesia Sonic-3 TTS", "Cloud Firestore"],
+      "summary": "Voice-first urgent blood and platelet donor pre-screening desk with real-time multilingual voice AI.",
+      "liveUrl": "https://blood-pre-screening-desk.onrender.com/"
+    },
+    {
+      "name": "GameVault",
+      "tech_stack": ["React Native", "Expo", "Firebase Auth", "Cloud Firestore", "Shopify Storefront API"],
+      "summary": "Cross-platform mobile gaming marketplace developed at Let's Game Now and published on Google Play Store.",
+      "liveUrl": "https://play.google.com/store/apps/details?id=com.lgn.gamevault"
+    },
+    {
+      "name": "YouTubeBot",
+      "tech_stack": ["Python", "YouTube Live Chat", "Real-Time Leaderboards"],
+      "summary": "Live stream chat tracking and timestamp-based quiz leaderboard engine built for esports broadcasts at Let's Game Now."
+    },
+    {
+      "name": "Agent D-I-D",
+      "tech_stack": ["Python", "FastAPI", "React", "LangGraph", "Mem0", "Rough.js"],
+      "summary": "Event-driven AI learning platform using two specialized agents for initial learning and targeted revision with persistent Mem0 session memory."
+    },
+    {
+      "name": "DesignCritic AI",
+      "tech_stack": ["Python", "Streamlit", "LangGraph", "LLMs", "RAG"],
+      "summary": "RAG-powered WCAG and UI/UX auditing chatbot grounded in official Google, Apple, and Microsoft design guidelines.",
+      "liveUrl": "https://designcritic.streamlit.app/"
+    },
+    {
+      "name": "Stream2Pod",
+      "tech_stack": ["React", "Python", "FastAPI", "Google Gemini AI", "Microsoft Edge TTS"],
+      "summary": "Platform that converts YouTube videos into interactive podcasts with real-time AI Q&A."
+    },
+    {
+      "name": "EcoTrack",
+      "tech_stack": ["React Native", "Node.js", "Express", "MongoDB", "Socket.IO"],
+      "summary": "Real-time recycling pickup tracker connecting users and collectors via live tracking and QR verification."
+    }
+  ],
+  "technical_skills_summary": {
+    "languages": ["Python", "Java", "JavaScript", "TypeScript", "SQL", "Kotlin", "C"],
+    "frontend_and_mobile": ["React.js", "Next.js", "React Native", "Expo", "Flutter", "Tailwind CSS", "GSAP", "Rough.js", "Streamlit"],
+    "backend_and_ai": ["Node.js", "Express.js", "FastAPI", "Django", "LangGraph", "LangChain", "RAG", "Mem0", "LiveKit", "Google Gemini AI", "Edge TTS"],
+    "databases_and_cloud": ["MongoDB", "PostgreSQL", "Supabase", "Firebase", "Cloud Firestore", "Docker", "GitHub Actions", "Socket.IO", "REST APIs"]
+  },
+  "leadership_and_programs": [
+    "CP Lead, AlgoZenith Coding Club (VIIT) — mentors students in DSA, authors original contest problems, and hosts technical seminars",
+    "Former Tech Lead, Unstop College Club (VIIT)",
+    "Participant, Summer of AI 2025 (Viswam.AI) — contributed to collaborative foundational Telugu LLM projects",
+    "Member, Mem0 Startup Program (March 2026)"
+  ],
+  "achievements": [
+    {
+      "title": "Research Publication (IJITEST, March 2026): Deep Reinforcement Learning for Dynamic Resource Management in Ephemeral Networks",
+      "link": "https://drive.google.com/file/d/1y7MSeaIMZ4a-TQhv_CCmpfhe6rJXEP0I/view"
+    },
+    {
+      "title": "LeetCode Knight (1880 Peak Rating)"
+    },
+    {
+      "title": "CodeChef 3-Star (1700 Peak Rating)"
+    },
+    {
+      "title": "137+ Competitive Programming Contests across LeetCode, CodeChef, and Codeforces (including a 4/4 full solve)"
+    },
+    {
+      "title": "HackWithInfy 2026 Round 2 Qualifier"
+    },
+    {
+      "title": "Shortlisted for Prototype Development Phase, AI for Bharat Hackathon (Hack2skill)"
+    },
+    {
+      "title": "ICPC Asia West Amritapuri Regional 2026 Registered Participant (Team RJS)"
+    }
+  ],
+  "contact_info": {
+    "email": "suryatejamedisetty000@gmail.com",
+    "phone": "+91 9440410212",
+    "links": {
+      "portfolio": "https://suryateja0.netlify.app/",
+      "linkedin": "https://www.linkedin.com/in/surya-teja-medisetty-5b62822a3/",
+      "github": "https://github.com/suryateja000",
+      "codechef": "https://www.codechef.com/users/suryateja0",
+      "leetcode": "https://leetcode.com/u/suryateja0/"
+    }
+  }
+}

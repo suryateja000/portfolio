@@ -1,0 +1,134 @@
+{
+  "name": "Medisetty Surya Teja",
+  "title": "Full Stack & AI Software Engineer",
+  "education": {
+    "degree": "B.Tech in Computer Science (4th Year)",
+    "institution": "Vignan's Institute of Information Technology (VIIT)",
+    "expected_graduation": "May 2027",
+    "cgpa": "8.7"
+  },
+  "technical_skills": {
+    "programming_languages": [
+      "Python",
+      "Java",
+      "JavaScript",
+      "TypeScript",
+      "SQL",
+      "Kotlin",
+      "C"
+    ],
+    "frontend_and_mobile": [
+      "React.js",
+      "Next.js",
+      "React Native",
+      "Expo",
+      "Flutter",
+      "Tailwind CSS",
+      "GSAP",
+      "Rough.js",
+      "Streamlit",
+      "HTML",
+      "CSS"
+    ],
+    "backend_technologies": [
+      "Node.js",
+      "Express.js",
+      "FastAPI",
+      "Django",
+      "Socket.IO",
+      "RESTful APIs",
+      "Shopify Storefront API"
+    ],
+    "ai_and_voice_frameworks": [
+      "LangGraph",
+      "LangChain",
+      "RAG Systems",
+      "Mem0",
+      "Multi-Agent Systems",
+      "Google Gemini AI",
+      "LiveKit Cloud",
+      "AssemblyAI STT",
+      "Cartesia Sonic-3 TTS",
+      "Microsoft Edge TTS",
+      "TensorFlow",
+      "Keras"
+    ],
+    "databases": [
+      "MongoDB",
+      "PostgreSQL",
+      "Supabase",
+      "Firebase Authentication",
+      "Cloud Firestore",
+      "AlloyDB"
+    ],
+    "tools_and_platforms": [
+      "Git",
+      "GitHub",
+      "GitHub Actions",
+      "Docker",
+      "VS Code",
+      "Android Studio",
+      "Postman",
+      "Figma",
+      "Blender",
+      "n8n",
+      "Vercel",
+      "Netlify",
+      "Render"
+    ],
+    "other_skills": [
+      "Authentication Systems (JWT, Firebase Auth)",
+      "Responsive & Editorial UI Design",
+      "Bento-Grid & Scroll-Driven Web Experiences",
+      "UI/UX & WCAG Accessibility Auditing",
+      "Workflow Automation"
+    ]
+  },
+  "competitive_programming": {
+    "primary_language": "Python",
+    "handle": "suryateja0",
+    "total_contests_participated": "137+ across LeetCode, CodeChef, and Codeforces",
+    "leetcode": {
+      "rank": "Knight",
+      "rating": "1880 (Peak)",
+      "profile": "https://leetcode.com/u/suryateja0/"
+    },
+    "codechef": {
+      "rank": "3-Star",
+      "rating": "1700 (Peak)",
+      "profile": "https://www.codechef.com/users/suryateja0"
+    },
+    "codeforces": {
+      "status": "Active competitor; built an automated Codeforces Analytics Dashboard and registered Team RJS for ICPC Asia West Amritapuri Regional 2026"
+    },
+    "achievements": [
+      "Research Publication (IJITEST, March 2026): Deep Reinforcement Learning for Dynamic Resource Management in Ephemeral Networks",
+      "CP Lead, AlgoZenith Coding Club (VIIT) — mentors juniors in DSA, authors original contest problems, and speaks at CP/DSA seminars",
+      "Former Tech Lead, Unstop College Club (VIIT)",
+      "Achieved a 4/4 full solve in a competitive coding contest",
+      "Accepted into the Mem0 Startup Program (March 2026)",
+      "HackWithInfy 2026 Round 2 Qualifier",
+      "Shortlisted for AI for Bharat Hackathon Prototype Development Phase (Hack2skill)",
+      "Participant, Summer of AI 2025 (Viswam.AI) — foundational Telugu LLM collaboration",
+      "Qualified Smart India Hackathon (SIH) internal round"
+    ]
+  },
+  "core_competencies": [
+    "Full Stack Web & Mobile Engineering",
+    "Multi-Agent AI Orchestration & RAG Pipelines",
+    "Real-Time Voice AI Systems",
+    "Data Structures & Algorithms",
+    "Object-Oriented Design",
+    "API Development & Third-Party Integration",
+    "Database Query Optimization & Production Debugging",
+    "Interactive Frontend & Motion Design"
+  ],
+  "interests": [
+    "Autonomous Multi-Agent AI Systems",
+    "Real-Time Voice & Multimodal AI",
+    "Advanced Algorithm Optimization",
+    "3D & Scroll-Driven Web Experiences (GSAP, Blender)",
+    "Esports Live Stream Engagement Tools",
+    "Screenwriting & Creative Storytelling"
+  ]
+}
